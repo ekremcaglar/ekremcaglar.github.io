@@ -329,36 +329,8 @@
     const USER = "ekremcaglar";
     const SITE_REPO = "ekremcaglar.github.io";
     const API = "https://api.github.com/users/" + USER + "/repos?per_page=100&sort=updated";
-    const CACHE_KEY = "ekremcaglar-pages-index-v1";
-    const FALLBACK = [
-      {
-        name: "klasik-motor-oyunu",
-        description: "Klasik Motor — Tepe Yarışı tarayıcı oyunu",
-        language: "HTML",
-        updated_at: "2026-11-12T11:56:40Z",
-        html_url: "https://github.com/ekremcaglar/klasik-motor-oyunu",
-        has_pages: true,
-        fork: false
-      },
-      {
-        name: "yakit-pompasi-simulasyonu",
-        description: "Galip için yakıt pompası simülasyonu (eğitim amaçlı; fiyatlar örnek değerdir)",
-        language: "HTML",
-        updated_at: "2026-11-12T11:08:23Z",
-        html_url: "https://github.com/ekremcaglar/yakit-pompasi-simulasyonu",
-        has_pages: true,
-        fork: false
-      },
-      {
-        name: "f16-yakit-pompasi-3d",
-        description: "F-16 yakıt boost pompası — 3B etkileşimli teardown ve eğitim simülasyonu (three.js)",
-        language: "JavaScript",
-        updated_at: "2026-11-12T10:48:55Z",
-        html_url: "https://github.com/ekremcaglar/f16-yakit-pompasi-3d",
-        has_pages: true,
-        fork: false
-      }
-    ];
+    const CACHE_KEY = "ekremcaglar-pages-index-v2";
+    const FALLBACK = [];
 
     // Bu sitenin içinde (alt klasörde) yayınlanan sayfalar; her yüklemede listeye eklenir.
     const EXTRA = [
@@ -534,6 +506,7 @@
     }
 
     async function load() {
+      try { localStorage.removeItem("ekremcaglar-pages-index-v1"); } catch (e) {}
       var cache = readCache();
       if (cache && cache.repos.length) {
         useList(cache.repos, "Kayıtlı liste gösteriliyor…", "");
